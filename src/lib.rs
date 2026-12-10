@@ -10,8 +10,8 @@ use olean_export::{
 };
 use std::{cell::RefCell, rc::Rc};
 use susz::pack::{
-    Binder, Decl, Head, Hints, IndCtor, IndRec, IndRule, IndType, Options, PackError, Packer,
-    QuotKind, Safety, Stats,
+    Binder, Decl, Head, Hints, IndCtor, IndFlags, IndRec, IndRule, IndType, Options, PackError,
+    Packer, QuotKind, Safety, Stats,
 };
 
 /// A [`Sink`] packing every record it takes into a Susz file.
@@ -242,7 +242,17 @@ fn ind_type(t: &rec::IndType) -> IndType {
         ctors: ids(&t.ctors),
         num_nested: t.num_nested,
         is_rec: t.is_rec,
-        is_reflexive: t.is_reflexive,
+        // olean-export reads every olean with `isReflexive` (Lean up to 4.36)
+        is_reflexive: Some(t.is_reflexive),
+        // the five lean4export 3.2 flags, as `susz pack` takes them from the
+        // ndjson olean-export writes: none before 3.2
+        flags: t.flags.map(|f| IndFlags {
+            is_impredicative: f.is_impredicative,
+            is_k: f.is_k,
+            has_projections: f.has_projections,
+            has_eta: f.has_eta,
+            has_large_elim: f.has_large_elim,
+        }),
     }
 }
 
@@ -294,8 +304,8 @@ pub fn pack_env(env: &Env) -> Result<Packer, Failure> {
     ex.finish().map_err(fail)
 }
 
-/// [`pack_env`] written to `output` (under a temporary name, renamed when
-/// complete).
+/// [`pack_env`] written to `output`, INDEX section included (under a
+/// temporary name, renamed when complete).
 pub fn write_env(env: &Env, output: &str, opts: &Options) -> Result<Stats, Failure> {
     pack_env(env)?
         .write_file(output, opts)
