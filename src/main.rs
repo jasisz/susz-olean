@@ -4,7 +4,8 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Instant;
 
-const USAGE: &str = "usage: susz-olean [-L DIR]... MODULE... -o OUT.susz [--no-index] [--threads N] [--jobs N] [--quiet]
+const USAGE: &str =
+    "usage: susz-olean [-L DIR]... MODULE... -o OUT.susz [--threads N] [--jobs N] [--quiet]
 
 Loads MODULE and its imports from the .olean files found on -L DIR,
 LEAN_PATH and LEAN_SYSROOT (as olean-export does), and packs every
@@ -18,7 +19,6 @@ fn main() -> ExitCode {
     let mut roots: Vec<String> = Vec::new();
     let mut out: Option<String> = None;
     let mut opts = susz::pack::Options {
-        index: true,
         threads: susz::pack::all_cores(),
     };
     let mut jobs = susz::pack::all_cores();
@@ -31,10 +31,6 @@ fn main() -> ExitCode {
             "-o" => {
                 out = args.next();
                 out.is_none()
-            }
-            "--no-index" => {
-                opts.index = false;
-                false
             }
             "--threads" => num(args.next()).map(|n| opts.threads = n).is_none(),
             "--jobs" => num(args.next()).map(|n| jobs = n).is_none(),

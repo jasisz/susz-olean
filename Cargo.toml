@@ -1,6 +1,6 @@
 [package]
 name = "susz-olean"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Lean 4 .olean files straight to Susz, with no ndjson in between"
 license = "MIT OR Apache-2.0"
@@ -10,12 +10,12 @@ keywords = ["lean", "lean4", "olean", "kernel", "export"]
 categories = ["encoding", "mathematics", "command-line-utilities"]
 exclude = [".github/"]
 # olean-export's minimum
-rust-version = "1.100"
+rust-version = "1.95"
 
 [dependencies]
 # exact: the records it hands over are the ones this crate maps
-olean-export = "=0.8.0"
-susz = "0.3.0"
+olean-export = "=0.9.1"
+susz = "0.7.0"
 
 [profile.release]
 lto = true
