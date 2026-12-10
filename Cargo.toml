@@ -15,9 +15,7 @@ rust-version = "1.95"
 [dependencies]
 # exact: the records it hands over are the ones this crate maps
 olean-export = "=0.9.1"
-# release: susz = "0.7.0" (crates.io); until it is published, the local
-# checkout of susz 0.7 (perf/pack-ram 27ad885), which `cargo publish` refuses
-susz = { path = "../susz-pack-ram" }
+susz = "0.7.0"
 
 [profile.release]
 lto = true
